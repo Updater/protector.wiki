@@ -1,6 +1,22 @@
 Protector comes with Strong Parameters integration. It makes Strong Parameters be aware of your security scopes: when you assign protected parameters to a restricted entity, Protector automatically permits values that are white-listed. This way security scopes extend to controllers keeping your code DRY and security rules centralised.
 
-## Example
+## Activation
+
+If you are on Rails >= 4.0, integration is already active.
+
+For the earlier releases where you might be using Strong Parameters as a gem, you have to manually include it into the ActiveRecord:
+
+```ruby
+ActiveRecord::Base.send(:include, ActiveModel::ForbiddenAttributesProtection)
+```
+
+To activate integration, extend it with the following code:
+
+```ruby
+ActiveRecord::Base.send(:include, Protector::ActiveRecord::StrongParameters)
+```
+
+## Usage example
 
 ```ruby
 class Foo
