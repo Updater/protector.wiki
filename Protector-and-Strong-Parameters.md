@@ -21,6 +21,7 @@ Works fine since `foo` is automatically permitted:
 params.inspect # => {:foo => true}
 Foo.create!(params)
 ```
+
 ---
 
 Protector distracts creation from updating and only permits fields that are really suitable keeping it safe. Strong Parameters will raise exception cause `bar` is not allowed for creation:
