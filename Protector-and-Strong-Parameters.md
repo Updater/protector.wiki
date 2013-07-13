@@ -1,5 +1,3 @@
-# Protector and Strong Parameters
-
 Protector comes with Strong Parameters integration allowing you to use predefined protection scopes within your controllers to avoid code duplication and security scopes spreading. So when you assign protected parameters to a restricted entity, Protector automatically permits values that are white-listed.
 
 ## Example
