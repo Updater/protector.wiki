@@ -31,7 +31,7 @@ Here's what going to happen at controller level:
 
 ---
 
-Unrestricted entities do not change the behaviour. According to Strong Parameters policy the following code is raising `ForbiddenAttributes` exception since `foo` was not explicitly permitted.
+Unrestricted entities do not change the behaviour. According to Strong Parameters policy the following code is raising `ForbiddenAttributes` exception since `foo` is not explicitly permitted.
 
 ```ruby
 params.inspect # => {:foo => true}
