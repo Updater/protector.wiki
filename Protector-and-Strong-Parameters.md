@@ -31,6 +31,15 @@ Here's what going to happen at controller level:
 
 ---
 
+Unrestricted entities do not change the behaviour. According to Strong Parameters policy the following code is raising `ForbiddenAttributes` exception since `foo` was not explicitly permitted.
+
+```ruby
+params.inspect # => {:foo => true}
+Foo.new(params)
+```
+
+---
+
 `foo` is automatically permitted so the following code is not raising any errors:
 
 ```ruby
@@ -42,7 +51,7 @@ Foo.restrict!(current_user).new(params)
 
 Protector distracts creation from updating and only permits fields that are really suitable. In the next example, Strong Parameters raise exception since `bar` is not allowed for creation (only for updating):
 
-```
+```ruby
 params.inspect # => {:foo => true, :bar => false}
 Foo.restrict!(current_user).new(params)
 ```
@@ -51,7 +60,7 @@ Foo.restrict!(current_user).new(params)
 
 Automatic permitting can be combined with the manual one. The following code is not raising any exceptions:
 
-```
+```ruby
 params.inspect # => {:foo => true, :bar => false}
 Foo.restrict!(current_user).new(params.permit(:bar))
 ```
