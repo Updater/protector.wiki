@@ -16,6 +16,10 @@ To activate integration, extend it with the following code:
 ActiveRecord::Base.send(:include, Protector::ActiveRecord::StrongParameters)
 ```
 
+## Deactivation
+
+Use `Protector.config.strong_parameters = false` to deactivate the integration. Alternatively you can use `config.protector.strong_parameters` at any of the Rails configuration files.
+
 ## Usage example
 
 ```ruby
