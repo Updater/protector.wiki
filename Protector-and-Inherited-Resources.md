@@ -1,0 +1,3 @@
+Protector allows you to get rid of code duplication. So why would you keep restricting things in your controllers manually? Especially when you inherit most of them from [Inherited Resources](https://github.com/josevalim/inherited_resources).
+
+Use [Protector::InheritedResources](https://github.com/grindars/protector-inherited_resources) to extend inherited actions with automatic restriction. Things get restricted by `current_user` by default but this can be changed.
